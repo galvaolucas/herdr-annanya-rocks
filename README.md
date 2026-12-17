@@ -22,6 +22,8 @@ It is Herdr's default window plus:
 
 ## Install
 
+A friendlier setup guide, with every command to copy, is in [`docs/index.html`](docs/index.html).
+
 **With an agent.** In a Herdr terminal, ask your coding agent to add the layout
 `herdr.dev/layouts/galvaolucas/herdr-annanya-rocks` (or this repository's URL). Herdr's guide tells it
 what to do, and it will tell you first what the mods read, run and reach.

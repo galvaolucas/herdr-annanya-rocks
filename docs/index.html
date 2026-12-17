@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annanya rocks setup</title>
+<meta name="claude:search" content="A setup guide for Annanya rocks, a granite-gray layout and theme for the Herdr desktop terminal app. It explains how to download and install it, what each feature does, which command-line tools and API keys it needs, and how to remove it. Dark slate page with a drawn cairn of stones topped by a pet rock with a face, and copyable terminal commands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141518;--deep:#0b0c0e;--card:#1b1c20;--raised:#2a2b31;--line:#33353b;--ink:#eceef1;--muted:#c2c4c9;--dim:#868a92;--silver:#c3c7ce;--work:#e3c26f;--block:#d9776b;--done:#8fbf9a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.02;font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.08;font-weight:600;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--silver)}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--raised);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted)}
+.sub{color:var(--dim);margin-bottom:26px}
+
+/* hero */
+.hero{background:var(--deep);border-bottom:1px solid var(--line)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.scene{position:relative;aspect-ratio:112/96;width:100%;max-width:520px;justify-self:center}
+.scene img{position:absolute;display:block}
+.cairn{left:0;top:0;width:85.7%}
+.geode{left:73.2%;top:66.7%;width:26.8%}
+.pet{top:4.2%;width:42.9%;left:21.4%;animation:wob 2.6s ease-in-out infinite alternate}
+.spark{animation:tw var(--p) ease-in-out infinite alternate}
+@keyframes wob{from{left:18.75%}to{left:24.1%}}
+@keyframes tw{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pet,.spark{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.chips a.main{background:var(--silver);color:var(--bg);border-color:var(--silver)}
+.chips a:focus-visible,button:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.nav a{color:var(--dim);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+
+/* steps */
+.steps{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.num{width:44px;height:44px;border-radius:50% 46% 52% 44%;background:#a3a6ad;color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:18px}
+.code{position:relative;background:var(--deep);border:1px solid var(--line);border-radius:10px;margin:10px 0 4px}
+.code pre{margin:0;padding:14px 16px;padding-right:84px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.code button{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--raised);color:var(--ink);font:500 13px Rubik,sans-serif;cursor:pointer}
+.note{color:var(--dim);font-size:15px}
+.or{border-left:3px solid var(--line);padding-left:16px;margin-top:8px}
+
+/* features */
+.feat{background:var(--card);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-top:22px}
+.f{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px}
+.f img,.f svg{width:36px;height:36px}
+
+/* needs */
+.need{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,2fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:600}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.req{background:#e3c26f22;color:var(--work)}
+.opt{background:#8fbf9a22;color:var(--done)}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.scene{max-width:340px;order:-1}.row{grid-template-columns:minmax(0,1fr)}}
+
+/* key */
+.key{background:var(--deep);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.k{padding-left:22px;margin:8px 0 0}
+ol.k li{margin-bottom:8px}
+.warn{color:var(--block)}
+
+/* palette */
+.sw{display:flex;flex-wrap:wrap;gap:0;margin-top:20px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.sw div{flex:1 1 110px;min-height:104px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+.sw span{font:13px "JetBrains Mono",monospace;opacity:.8}
+
+ul.good{padding-left:20px;margin:8px 0 0}
+ul.good li{margin-bottom:10px;max-width:72ch}
+footer{color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <h1>Annanya rocks</h1>
+      <p class="lead">A gray, stony layout for the Herdr terminal app, with a pet rock that comes to sit in the corner while you are away.</p>
+      <p class="note">Your pull requests, Linear issues, Docker containers and code review guides, all inside the terminal window. This page shows how to install it and what it needs.</p>
+      <div class="chips">
+        <a class="main" href="#install">Install it</a>
+        <a href="https://github.com/galvaolucas/herdr-annanya-rocks">GitHub repository</a>
+      </div>
+      <nav class="nav">
+        <a href="#install">Install</a><a href="#features">Features</a><a href="#needs">What it needs</a><a href="#linear">Linear key</a><a href="#palette">Colors</a><a href="#good">Good to know</a><a href="#remove">Remove it</a>
+      </nav>
+    </div>
+    <div class="scene" role="img" aria-label="A gray pet rock with a smiling face balancing on a cairn of three stones, next to a cut-open geode with sparkles">
+      <img class="cairn" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgNDggNDgiPgogIDwhLS0gYSBjYWlybjogdGhyZWUgc3RvbmVzIHN0YWNrZWQsIHRoZSBwZXQgcm9jayBiYWxhbmNlcyBvbiB0b3AgLS0+CiAgPCEtLSBib3R0b206IGEgd2lkZSBzbGFiIG9mIGJhc2FsdCAtLT4KICA8cGF0aCBkPSJNMy40IDQzLjQgQzMgMzkuNiA5IDM3LjQgMjQgMzcuMiBDMzguNiAzNy4yIDQ1IDM5LjQgNDQuNiA0My4yIEM0NC4yIDQ2LjQgMzcgNDcuNCAyNCA0Ny40IEMxMSA0Ny40IDMuOCA0Ni42IDMuNCA0My40IFoiIGZpbGw9IiM0MzQ2NGQiIHN0cm9rZT0iIzhhOGU5NiIgc3Ryb2tlLXdpZHRoPSIwLjciLz4KICA8cGF0aCBkPSJNOCA0MiBDMTQgNDAuNiAzMCA0MC40IDQwIDQxLjYiIHN0cm9rZT0iIzViNWY2NyIgc3Ryb2tlLXdpZHRoPSIwLjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjEyIiBjeT0iNDQuNCIgcj0iMC40NSIgZmlsbD0iIzJjMmUzMyIvPgogIDxjaXJjbGUgY3g9IjMzIiBjeT0iNDQuOCIgcj0iMC41IiBmaWxsPSIjMmMyZTMzIi8+CiAgPGNpcmNsZSBjeD0iMjYiIGN5PSI0MyIgcj0iMC4zNSIgZmlsbD0iIzZiNmY3NyIvPgogIDwhLS0gbWlkZGxlOiBzcGVja2xlZCBncmFuaXRlIC0tPgogIDxwYXRoIGQ9Ik05LjQgMzQuNiBDOSAzMSAxNCAyOS4yIDI0LjIgMjkuMiBDMzMuNiAyOS4yIDM5IDMxIDM4LjYgMzQuOCBDMzguMiAzOCAzMyAzOS4yIDI0IDM5LjIgQzE1IDM5LjIgOS44IDM4IDkuNCAzNC42IFoiIGZpbGw9IiNhM2E2YWQiIHN0cm9rZT0iIzhhOGU5NiIgc3Ryb2tlLXdpZHRoPSIwLjciLz4KICA8cGF0aCBkPSJNMTEgMzYuNiBDMTcgMzguNiAzMSAzOC42IDM3IDM2LjQgQzM2IDM4LjQgMzEgMzkuMiAyNCAzOS4yIEMxNyAzOS4yIDEyIDM4LjQgMTEgMzYuNiBaIiBmaWxsPSIjODc4YTkxIi8+CiAgPGNpcmNsZSBjeD0iMTQiIGN5PSIzMyIgcj0iMC41IiBmaWxsPSIjNGY1MjU5Ii8+CiAgPGNpcmNsZSBjeD0iMTkuNSIgY3k9IjM1LjYiIHI9IjAuNDUiIGZpbGw9IiM0ZjUyNTkiLz4KICA8Y2lyY2xlIGN4PSIyNyIgY3k9IjMyLjQiIHI9IjAuNTUiIGZpbGw9IiM0ZjUyNTkiLz4KICA8Y2lyY2xlIGN4PSIzMy40IiBjeT0iMzQuOCIgcj0iMC40NSIgZmlsbD0iIzRmNTI1OSIvPgogIDxjaXJjbGUgY3g9IjIzIiBjeT0iMzEuNiIgcj0iMC40IiBmaWxsPSIjZTJlM2U2Ii8+CiAgPGNpcmNsZSBjeD0iMzAuMiIgY3k9IjM2LjYiIHI9IjAuMzUiIGZpbGw9IiNlMmUzZTYiLz4KICA8IS0tIHRvcDogYSBwYWxlIGxheWVyZWQgc3RvbmUgLS0+CiAgPHBhdGggZD0iTTE0LjQgMjcgQzE0LjIgMjQuMiAxOCAyMi42IDI0IDIyLjYgQzMwIDIyLjYgMzMuOCAyNC4yIDMzLjYgMjcuMiBDMzMuNCAzMCAyOS42IDMxIDI0IDMxIEMxOC40IDMxIDE0LjYgMzAgMTQuNCAyNyBaIiBmaWxsPSIjYjRiNmJiIiBzdHJva2U9IiM4YThlOTYiIHN0cm9rZS13aWR0aD0iMC43Ii8+CiAgPHBhdGggZD0iTTE1LjIgMjYgQzIwIDI3LjIgMjggMjcuMiAzMyAyNS44IiBzdHJva2U9IiNkMGQyZDYiIHN0cm9rZS13aWR0aD0iMC43IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTUuNiAyOC42IEMyMC42IDI5LjggMjcuNiAyOS44IDMyLjYgMjguNCIgc3Ryb2tlPSIjOGU5MTk3IiBzdHJva2Utd2lkdGg9IjAuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt="">
+      <img class="geode" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij4KICA8IS0tIGhhbGYgYSBnZW9kZSwgY3V0IG9wZW46IGEgZ3JheSBzaGVsbCwgYW4gYWdhdGUgcmltIGFuZCBzbW9reSBxdWFydHogY3J5c3RhbHMgaW5zaWRlIC0tPgogIDxwYXRoIGQ9Ik0xLjYgMTUuNCBDMS40IDkuNCA2IDUuNCAxMiA1LjQgQzE4IDUuNCAyMi42IDkuNCAyMi40IDE1LjQgQzIyLjIgMjAuMiAxNy42IDIyLjQgMTIgMjIuNCBDNi40IDIyLjQgMS44IDIwLjIgMS42IDE1LjQgWiIgZmlsbD0iIzZiNmY3NyIgc3Ryb2tlPSIjOGE4ZTk2IiBzdHJva2Utd2lkdGg9IjAuNyIvPgogIDxwYXRoIGQ9Ik00IDE1IEM0IDEwLjYgNy42IDcuOCAxMiA3LjggQzE2LjQgNy44IDIwIDEwLjYgMjAgMTUgQzIwIDE4LjYgMTYuNiAyMC4yIDEyIDIwLjIgQzcuNCAyMC4yIDQgMTguNiA0IDE1IFoiIGZpbGw9IiNkNmQ4ZGMiLz4KICA8cGF0aCBkPSJNNS40IDE1IEM1LjQgMTEuNiA4LjQgOS4yIDEyIDkuMiBDMTUuNiA5LjIgMTguNiAxMS42IDE4LjYgMTUgQzE4LjYgMTcuOCAxNS44IDE5IDEyIDE5IEM4LjIgMTkgNS40IDE3LjggNS40IDE1IFoiIGZpbGw9IiMzYzNmNDYiLz4KICA8IS0tIGNyeXN0YWwgcG9pbnRzIC0tPgogIDxwYXRoIGQ9Ik02LjYgMTUuNiBMOC42IDExLjQgTDEwIDE1LjggWiIgZmlsbD0iIzhkOTE5OSIvPgogIDxwYXRoIGQ9Ik05LjQgMTcuMiBMMTIgMTAuNCBMMTQuNCAxNy4yIFoiIGZpbGw9IiNiNmJhYzEiLz4KICA8cGF0aCBkPSJNMTMuOCAxNS44IEwxNS42IDExLjggTDE3LjQgMTUuNiBaIiBmaWxsPSIjOGQ5MTk5Ii8+CiAgPHBhdGggZD0iTTggMTcuOCBMMTAuNCAxNC42IEwxMiAxOC4yIFoiIGZpbGw9IiNkM2Q2ZGIiLz4KICA8cGF0aCBkPSJNMTIuNiAxOC4yIEwxNC42IDE0LjggTDE2LjQgMTcuOCBaIiBmaWxsPSIjZDNkNmRiIi8+CiAgPHBhdGggZD0iTTExLjQgMTIuNCBMMTIgMTAuNCBMMTIuNCAxMi42IFoiIGZpbGw9IiNmNGY1ZjciLz4KPC9zdmc+Cg==" alt="">
+      <img class="pet" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij4KICA8IS0tIEFubmFueWEncyBwZXQgcm9jazogYSBncmF5IHJpdmVyIHBlYmJsZSB3aXRoIGEgZmFjZSAtLT4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9InAiPjxwYXRoIGQ9Ik0yLjYgMTUuMiBDMiA5LjQgNiA1LjIgMTIuMiA1IEMxOC40IDQuOSAyMi40IDkgMjEuNiAxNSBDMjEgMTkuNiAxNy4yIDIxLjQgMTIgMjEuNCBDNi42IDIxLjQgMyAxOS44IDIuNiAxNS4yIFoiLz48L2NsaXBQYXRoPjwvZGVmcz4KICA8ZyBjbGlwLXBhdGg9InVybCgjcCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSIjOWE5ZWE2Ii8+CiAgICA8IS0tIHNoYWRlIHVuZGVybmVhdGgsIGxpZ2h0IG9uIHRvcCAtLT4KICAgIDxwYXRoIGQ9Ik0wIDE2LjUgQzYgMTkuNSAxOCAxOS41IDI0IDE1LjUgVjI0IEgwIFoiIGZpbGw9IiM3YjdmODciLz4KICAgIDxlbGxpcHNlIGN4PSI5IiBjeT0iOC4yIiByeD0iNS42IiByeT0iMi40IiBmaWxsPSIjYjliY2MyIi8+CiAgICA8IS0tIGdyYW5pdGUgc3BlY2tsZXMgLS0+CiAgICA8Y2lyY2xlIGN4PSI1LjIiIGN5PSIxMiIgcj0iMC41NSIgZmlsbD0iIzVkNjE2OCIvPgogICAgPGNpcmNsZSBjeD0iMTguNiIgY3k9IjkuNiIgcj0iMC41IiBmaWxsPSIjNWQ2MTY4Ii8+CiAgICA8Y2lyY2xlIGN4PSIxOS40IiBjeT0iMTYuOCIgcj0iMC42IiBmaWxsPSIjNWQ2MTY4Ii8+CiAgICA8Y2lyY2xlIGN4PSIxNS42IiBjeT0iNy4yIiByPSIwLjQiIGZpbGw9IiNkOGQ5ZGMiLz4KICAgIDxjaXJjbGUgY3g9IjYuNiIgY3k9IjE3LjYiIHI9IjAuNDUiIGZpbGw9IiM1ZDYxNjgiLz4KICAgIDwhLS0gYSB2ZWluIG9mIHF1YXJ0eiAtLT4KICAgIDxwYXRoIGQ9Ik0xNC42IDE5LjggQzE2LjQgMTguNiAxOC40IDE4LjggMjAuNCAxNy42IiBzdHJva2U9IiNkOGQ5ZGMiIHN0cm9rZS13aWR0aD0iMC42IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+CiAgPHBhdGggZD0iTTIuNiAxNS4yIEMyIDkuNCA2IDUuMiAxMi4yIDUgQzE4LjQgNC45IDIyLjQgOSAyMS42IDE1IEMyMSAxOS42IDE3LjIgMjEuNCAxMiAyMS40IEM2LjYgMjEuNCAzIDE5LjggMi42IDE1LjIgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzljY2QyIiBzdHJva2Utd2lkdGg9IjAuNyIvPgogIDwhLS0gZXllcyB3aXRoIGEgc2hpbmUgLS0+CiAgPGVsbGlwc2UgY3g9IjguNiIgY3k9IjEyLjYiIHJ4PSIxLjM1IiByeT0iMS42IiBmaWxsPSIjMTYxNzFhIi8+CiAgPGVsbGlwc2UgY3g9IjE1LjQiIGN5PSIxMi42IiByeD0iMS4zNSIgcnk9IjEuNiIgZmlsbD0iIzE2MTcxYSIvPgogIDxjaXJjbGUgY3g9IjkuMSIgY3k9IjEyIiByPSIwLjQ4IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTUuOSIgY3k9IjEyIiByPSIwLjQ4IiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSByb3N5IGJsdXNoIGFuZCBhIHNtYWxsIHNtaWxlIC0tPgogIDxlbGxpcHNlIGN4PSI2LjEiIGN5PSIxNS40IiByeD0iMS4zIiByeT0iMC43NSIgZmlsbD0iI2M5YTdhMyIgb3BhY2l0eT0iMC42Ii8+CiAgPGVsbGlwc2UgY3g9IjE3LjkiIGN5PSIxNS40IiByeD0iMS4zIiByeT0iMC43NSIgZmlsbD0iI2M5YTdhMyIgb3BhY2l0eT0iMC42Ii8+CiAgPHBhdGggZD0iTTEwLjYgMTUuNCBDMTEuMyAxNi41IDEyLjcgMTYuNSAxMy40IDE1LjQiIHN0cm9rZT0iIzE2MTcxYSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" alt="">
+      <img class="spark" style="left:82%;top:64.5%;width:8.9%;--p:1.7s" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNOCAwLjUgQzguNiA1LjYgMTAuNCA3LjQgMTUuNSA4IEMxMC40IDguNiA4LjYgMTAuNCA4IDE1LjUgQzcuNCAxMC40IDUuNiA4LjYgMC41IDggQzUuNiA3LjQgNy40IDUuNiA4IDAuNSBaIiBmaWxsPSIjZjRmNWY3Ii8+Cjwvc3ZnPgo=" alt="">
+      <img class="spark" style="left:92.8%;top:79%;width:6.2%;--p:2.3s" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNOCAwLjUgQzguNiA1LjYgMTAuNCA3LjQgMTUuNSA4IEMxMC40IDguNiA4LjYgMTAuNCA4IDE1LjUgQzcuNCAxMC40IDUuNiA4LjYgMC41IDggQzUuNiA3LjQgNy40IDUuNiA4IDAuNSBaIiBmaWxsPSIjZjRmNWY3Ii8+Cjwvc3ZnPgo=" alt="">
+      <img class="spark" style="left:10.7%;top:35.4%;width:7.1%;--p:2.9s" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNOCAwLjUgQzguNiA1LjYgMTAuNCA3LjQgMTUuNSA4IEMxMC40IDguNiA4LjYgMTAuNCA4IDE1LjUgQzcuNCAxMC40IDUuNiA4LjYgMC41IDggQzUuNiA3LjQgNy40IDUuNiA4IDAuNSBaIiBmaWxsPSIjZjRmNWY3Ii8+Cjwvc3ZnPgo=" alt="">
+      <img class="spark" style="left:71.4%;top:22.9%;width:5.4%;--p:2.1s" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNOCAwLjUgQzguNiA1LjYgMTAuNCA3LjQgMTUuNSA4IEMxMC40IDguNiA4LjYgMTAuNCA4IDE1LjUgQzcuNCAxMC40IDUuNiA4LjYgMC41IDggQzUuNiA3LjQgNy40IDUuNiA4IDAuNSBaIiBmaWxsPSIjZjRmNWY3Ii8+Cjwvc3ZnPgo=" alt="">
+    </div>
+  </div>
+</header>
+
+<section class="band" id="install">
+  <div class="in">
+    <h2>Install it in four steps</h2>
+    <p class="sub">About five minutes on a Mac. Everything goes into Herdr's own folder, <code>~/.config/herdr-app</code>.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div>
+        <h3>Get Herdr</h3>
+        <p>Download the Herdr desktop app from <a href="https://herdr.dev">herdr.dev</a>, open it once, and check that the <code>herdr-app</code> command works in a terminal.</p>
+      </div></div>
+      <div class="step"><div class="num">2</div><div>
+        <h3>Download the layout</h3>
+        <div class="code"><pre>git clone https://github.com/galvaolucas/herdr-annanya-rocks.git
+cd herdr-annanya-rocks</pre><button>Copy</button></div>
+      </div></div>
+      <div class="step"><div class="num">3</div><div>
+        <h3>Copy it into Herdr</h3>
+        <p>If you already have mods of your own named <code>work</code>, <code>docker</code>, <code>docker-logs</code>, <code>rock</code>, <code>rocks-tabs</code>, <code>rocks-agents</code> or <code>rocks-pane</code>, these commands overwrite them. A fresh Herdr has none of these.</p>
+        <div class="code"><pre>cp layouts/*.json ~/.config/herdr-app/layouts/
+cp themes/*.json ~/.config/herdr-app/themes/
+cp -R mods/* ~/.config/herdr-app/mods/</pre><button>Copy</button></div>
+      </div></div>
+      <div class="step"><div class="num">4</div><div>
+        <h3>Switch to it</h3>
+        <p>Turn on both the layout and its theme. Herdr does not switch the theme by itself.</p>
+        <div class="code"><pre>herdr-app do layout.switch '{"name":"annanya-rocks"}'
+herdr-app do app.theme '{"name":"annanya-rocks"}'</pre><button>Copy</button></div>
+        <p class="note">For the frosted-glass version, use <code>annanya-glass</code> as the name in both commands. The blur works on macOS and Windows.</p>
+      </div></div>
+    </div>
+    <div class="or">
+      <h3>Or let your coding agent do it</h3>
+      <p>In a Herdr terminal, ask Claude Code (or another agent) to add the layout <code>herdr.dev/layouts/galvaolucas/herdr-annanya-rocks</code>. Before it installs anything, it tells you what the mods read, run and connect to.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band feat" id="features">
+  <div class="in">
+    <h2>What you get</h2>
+    <p class="sub">The standard Herdr window, plus these.</p>
+    <div class="grid">
+      <div class="f"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij4KICA8IS0tIEFubmFueWEncyBwZXQgcm9jazogYSBncmF5IHJpdmVyIHBlYmJsZSB3aXRoIGEgZmFjZSAtLT4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9InAiPjxwYXRoIGQ9Ik0yLjYgMTUuMiBDMiA5LjQgNiA1LjIgMTIuMiA1IEMxOC40IDQuOSAyMi40IDkgMjEuNiAxNSBDMjEgMTkuNiAxNy4yIDIxLjQgMTIgMjEuNCBDNi42IDIxLjQgMyAxOS44IDIuNiAxNS4yIFoiLz48L2NsaXBQYXRoPjwvZGVmcz4KICA8ZyBjbGlwLXBhdGg9InVybCgjcCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSIjOWE5ZWE2Ii8+CiAgICA8IS0tIHNoYWRlIHVuZGVybmVhdGgsIGxpZ2h0IG9uIHRvcCAtLT4KICAgIDxwYXRoIGQ9Ik0wIDE2LjUgQzYgMTkuNSAxOCAxOS41IDI0IDE1LjUgVjI0IEgwIFoiIGZpbGw9IiM3YjdmODciLz4KICAgIDxlbGxpcHNlIGN4PSI5IiBjeT0iOC4yIiByeD0iNS42IiByeT0iMi40IiBmaWxsPSIjYjliY2MyIi8+CiAgICA8IS0tIGdyYW5pdGUgc3BlY2tsZXMgLS0+CiAgICA8Y2lyY2xlIGN4PSI1LjIiIGN5PSIxMiIgcj0iMC41NSIgZmlsbD0iIzVkNjE2OCIvPgogICAgPGNpcmNsZSBjeD0iMTguNiIgY3k9IjkuNiIgcj0iMC41IiBmaWxsPSIjNWQ2MTY4Ii8+CiAgICA8Y2lyY2xlIGN4PSIxOS40IiBjeT0iMTYuOCIgcj0iMC42IiBmaWxsPSIjNWQ2MTY4Ii8+CiAgICA8Y2lyY2xlIGN4PSIxNS42IiBjeT0iNy4yIiByPSIwLjQiIGZpbGw9IiNkOGQ5ZGMiLz4KICAgIDxjaXJjbGUgY3g9IjYuNiIgY3k9IjE3LjYiIHI9IjAuNDUiIGZpbGw9IiM1ZDYxNjgiLz4KICAgIDwhLS0gYSB2ZWluIG9mIHF1YXJ0eiAtLT4KICAgIDxwYXRoIGQ9Ik0xNC42IDE5LjggQzE2LjQgMTguNiAxOC40IDE4LjggMjAuNCAxNy42IiBzdHJva2U9IiNkOGQ5ZGMiIHN0cm9rZS13aWR0aD0iMC42IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+CiAgPHBhdGggZD0iTTIuNiAxNS4yIEMyIDkuNCA2IDUuMiAxMi4yIDUgQzE4LjQgNC45IDIyLjQgOSAyMS42IDE1IEMyMSAxOS42IDE3LjIgMjEuNCAxMiAyMS40IEM2LjYgMjEuNCAzIDE5LjggMi42IDE1LjIgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzljY2QyIiBzdHJva2Utd2lkdGg9IjAuNyIvPgogIDwhLS0gZXllcyB3aXRoIGEgc2hpbmUgLS0+CiAgPGVsbGlwc2UgY3g9IjguNiIgY3k9IjEyLjYiIHJ4PSIxLjM1IiByeT0iMS42IiBmaWxsPSIjMTYxNzFhIi8+CiAgPGVsbGlwc2UgY3g9IjE1LjQiIGN5PSIxMi42IiByeD0iMS4zNSIgcnk9IjEuNiIgZmlsbD0iIzE2MTcxYSIvPgogIDxjaXJjbGUgY3g9IjkuMSIgY3k9IjEyIiByPSIwLjQ4IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTUuOSIgY3k9IjEyIiByPSIwLjQ4IiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSByb3N5IGJsdXNoIGFuZCBhIHNtYWxsIHNtaWxlIC0tPgogIDxlbGxpcHNlIGN4PSI2LjEiIGN5PSIxNS40IiByeD0iMS4zIiByeT0iMC43NSIgZmlsbD0iI2M5YTdhMyIgb3BhY2l0eT0iMC42Ii8+CiAgPGVsbGlwc2UgY3g9IjE3LjkiIGN5PSIxNS40IiByeD0iMS4zIiByeT0iMC43NSIgZmlsbD0iI2M5YTdhMyIgb3BhY2l0eT0iMC42Ii8+CiAgPHBhdGggZD0iTTEwLjYgMTUuNCBDMTEuMyAxNi41IDEyLjcgMTYuNSAxMy40IDE1LjQiIHN0cm9rZT0iIzE2MTcxYSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" alt=""><div><h3>The pet rock</h3><p>After 5 minutes without a key press or click, a pet rock comes to balance on a cairn in the bottom right corner, wobbling a little beside a sparkling geode. It leaves at your next input, and you can drag it anywhere. Its face hops wherever an AI agent is working: in the agents list, on the tab and in the pane header.</p></div></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#c3c7ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/></svg><div><h3>Work panel</h3><p>A <b>Work</b> button in the tab bar opens your open GitHub pull requests, the ones waiting for your review and your Linear issues. Read a pull request and its diff, comment, request changes, approve, update the branch, request a reviewer, and merge or queue it, all without leaving Herdr.</p></div></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#c3c7ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 11h6M9 15h6M14 4v4h4"/></svg><div><h3>Review guides and nits</h3><p>On any pull request, the Guide tab has Claude write a reading order for the diff and a list of nits. You can copy a nit as a prompt for an agent, or add it to your review with one click.</p></div></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#c3c7ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><div><h3>Copilot review alerts</h3><p>When Copilot publishes a review on one of your listed pull requests, you get a notification and a "Copilot reviewed" mark on the row.</p></div></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#c3c7ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/></svg><div><h3>Docker section</h3><p>Under Agents in the sidebar: every container on the machine, with a button to start or stop each one. Click a container to read its last 400 log lines live in a <b>Logs</b> tab.</p></div></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#c3c7ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c0-5 3-9 8-10 4-.6 8 2 8 6 0 4-4 6-8 6H6a2 2 0 0 1-2-2z"/><circle cx="10" cy="12" r="1"/><circle cx="15" cy="13" r="1"/></svg><div><h3>Stone colors</h3><p>Slate and basalt grays, a pale silver accent, and mineral colors for agent status: yellow for working, red for blocked, green for done.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="needs">
+  <div class="in">
+    <h2>What each part needs</h2>
+    <p class="sub">Each part works without the others. A missing piece only leaves its own section empty, with a message saying why.</p>
+    <div class="need">
+      <div class="row"><b>The window, colors and rocks</b><div>Nothing extra</div><div>The pet rock needs macOS, because it reads the Mac's idle time. On other systems it never comes.</div></div>
+      <div class="row"><b>Pull requests <span class="tag req">main feature</span></b><div>The <code>gh</code> CLI, logged in</div><div><code>brew install gh</code>, then <code>gh auth login</code>. The panel uses your GitHub login to list, review and merge.</div></div>
+      <div class="row"><b>Review guides</b><div><code>jq</code> and the <code>claude</code> CLI, logged in</div><div><code>brew install jq</code>. Install Claude Code from <a href="https://claude.com/claude-code">claude.com/claude-code</a> and run <code>claude</code> once to log in.</div></div>
+      <div class="row"><b>Linear issues <span class="tag opt">optional</span></b><div>A Linear personal API key</div><div>Saved in <code>~/.config/herdr-work/linear-api-key</code>. Steps below.</div></div>
+      <div class="row"><b>Docker and Logs <span class="tag opt">optional</span></b><div>The <code>docker</code> CLI, running</div><div>Docker Desktop or any engine that the <code>docker</code> command talks to.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band key" id="linear">
+  <div class="in two">
+    <div>
+      <h2>Set up the Linear key</h2>
+      <p>The only API key it uses. Without it, the "My Linear issues" section just shows a message naming the missing file.</p>
+      <ol class="k">
+        <li>In Linear, open <b>Settings → Account → Security &amp; access</b>.</li>
+        <li>Under <b>Personal API keys</b>, click <b>New key</b>, give it a name such as "Herdr", and copy it.</li>
+        <li>Save it to the file below. Paste the key where it says <code>lin_api_…</code>.</li>
+      </ol>
+      <p class="note">GitHub needs no key: <code>gh auth login</code> covers it. Claude uses your <code>claude</code> login.</p>
+    </div>
+    <div>
+      <div class="code"><pre>mkdir -p ~/.config/herdr-work
+printf '%s' 'lin_api_…' > ~/.config/herdr-work/linear-api-key
+chmod 600 ~/.config/herdr-work/linear-api-key</pre><button>Copy</button></div>
+      <p class="note">The key stays outside the repository folder on purpose, so it can never be committed. Keep it to yourself: it can read your Linear workspace.</p>
+      <h3 style="margin-top:22px">Check everything is ready</h3>
+      <div class="code"><pre>gh auth status
+jq --version
+claude --version
+docker ps
+test -s ~/.config/herdr-work/linear-api-key &amp;&amp; echo "Linear key found"</pre><button>Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="palette">
+  <div class="in">
+    <h2>The colors</h2>
+    <p class="sub">Taken from a gray rock. Status colors are named after stones too.</p>
+    <div class="sw" id="sw"></div>
+  </div>
+</section>
+
+<section class="band feat" id="good">
+  <div class="in two">
+    <div>
+      <h2>Good to know</h2>
+      <ul class="good">
+        <li><b>It acts as you.</b> Reviews, reviewer requests, branch updates and merges go out under your <code>gh</code> login. Approve, Update branch, merge and Request changes need a second click to confirm. Requesting a reviewer and stopping a container happen at once.</li>
+        <li><b>Review guides go to Claude.</b> Each guide sends that pull request's title, description and diff to Claude on your account.</li>
+        <li><b>Try it on made-up data first.</b> An empty file named <code>DEMO</code> in <code>~/.config/herdr-app/mods/work/</code> (and one in <code>mods/docker/</code>) swaps in sample data. Delete it to go live.</li>
+        <li><b>Keep the rock on screen.</b> Set <code>const ALWAYS = true;</code> at the top of <code>~/.config/herdr-app/mods/rock/main.js</code> and it stays all the time.</li>
+        <li><b>Three mods are frozen copies</b> of Herdr's own tabs, agents and pane header, made with Herdr 0.1.18. They don't receive Herdr's later updates.</li>
+      </ul>
+    </div>
+    <div id="remove">
+      <h2>Remove it</h2>
+      <p><b>Ctrl-Shift-L</b> switches back to your previous layout. Then pick a theme again in Herdr's settings, and delete the copied files to remove it completely.</p>
+      <div class="code"><pre>cd ~/.config/herdr-app
+rm layouts/annanya-*.json themes/annanya-*.json
+rm -r mods/rock mods/rocks-tabs mods/rocks-agents mods/rocks-pane
+rm -r mods/work mods/docker mods/docker-logs</pre><button>Copy</button></div>
+      <p class="note">Skip the last line if you use <code>work</code>, <code>docker</code> or <code>docker-logs</code> in another layout.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="in">Made for Annanya, who gave me a rock. The full build notes are in <a href="https://github.com/galvaolucas/herdr-annanya-rocks/blob/main/RECIPE.md">RECIPE.md</a>.</div></footer>
+
+<script>
+{
+  const sw = [
+    ["Basalt", "#0b0c0e", "#eceef1"], ["Slate", "#141518", "#eceef1"], ["Shale", "#2a2b31", "#eceef1"],
+    ["Granite", "#868a92", "#141518"], ["Silver", "#c3c7ce", "#141518"], ["Quartz", "#eceef1", "#141518"],
+    ["Citrine · working", "#e3c26f", "#141518"], ["Jasper · blocked", "#d9776b", "#141518"], ["Jade · done", "#8fbf9a", "#141518"]
+  ];
+  document.getElementById("sw").innerHTML = sw.map(([n, c, t]) => `<div style="background:${c};color:${t}"><b>${n}</b><span>${c}</span></div>`).join("");
+  for (const b of document.querySelectorAll(".code button")) {
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = "Copied"; }
+      catch { b.textContent = "Select and copy"; }
+      setTimeout(() => { b.textContent = "Copy"; }, 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>
