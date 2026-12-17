@@ -15,8 +15,8 @@
   <circle cx="33.4" cy="34.8" r="0.45" fill="#4f5259"/>
   <circle cx="23" cy="31.6" r="0.4" fill="#e2e3e6"/>
   <circle cx="30.2" cy="36.6" r="0.35" fill="#e2e3e6"/>
-  <!-- top: a warm sandstone with layers -->
-  <path d="M14.4 27 C14.2 24.2 18 22.6 24 22.6 C30 22.6 33.8 24.2 33.6 27.2 C33.4 30 29.6 31 24 31 C18.4 31 14.6 30 14.4 27 Z" fill="#a8998a" stroke="#8a8e96" stroke-width="0.7"/>
-  <path d="M15.2 26 C20 27.2 28 27.2 33 25.8" stroke="#c2b4a4" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-  <path d="M15.6 28.6 C20.6 29.8 27.6 29.8 32.6 28.4" stroke="#8d7f71" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+  <!-- top: a pale layered stone -->
+  <path d="M14.4 27 C14.2 24.2 18 22.6 24 22.6 C30 22.6 33.8 24.2 33.6 27.2 C33.4 30 29.6 31 24 31 C18.4 31 14.6 30 14.4 27 Z" fill="#b4b6bb" stroke="#8a8e96" stroke-width="0.7"/>
+  <path d="M15.2 26 C20 27.2 28 27.2 33 25.8" stroke="#d0d2d6" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+  <path d="M15.6 28.6 C20.6 29.8 27.6 29.8 32.6 28.4" stroke="#8e9197" stroke-width="0.7" fill="none" stroke-linecap="round"/>
 </svg>

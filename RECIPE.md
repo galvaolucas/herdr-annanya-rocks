@@ -9,9 +9,9 @@ leaving the terminal window. The panel tells you when Copilot publishes a review
 pull request. In the sidebar, under Agents, a **Docker** section lists the containers on this
 machine with a button to stop or start each, and clicking one shows its logs in a **Logs**
 tab of the side panel. And **the rocks** themselves: after 5 minutes without input a pet rock
-comes to balance on a cairn in the bottom right corner, next to a sparkling amethyst geode; the
+comes to balance on a cairn in the bottom right corner, next to a sparkling smoky quartz geode; the
 pet rock's face hops wherever an agent is working, and the whole window wears stone colors:
-granite grays with an amethyst accent.
+granite grays with a pale silver accent.
 
 ## What you see
 
@@ -19,16 +19,16 @@ Everything is Herdr's shipped `main` layout except these.
 
 - **Colors**: the layout's own theme, `themes/annanya-rocks.json`. Terminal and cards
   `#141518` (slate), canvas `#0f1012`, sidebar and bars `#0b0c0e` (basalt), surfaces
-  `#1b1c20`, raised and hover `#2a2b31`, selected rows `#2f2a3d`, borders `#33353b`, text
-  `#eceef1` (muted `#c2c4c9`, dim `#868a92`), accent, cursor and solid buttons `#b39ddb`
-  (amethyst) with `#141518` text. Working `#e3c26f` (citrine), blocked `#d9776b` (jasper),
+  `#1b1c20`, raised and hover `#2a2b31`, selected rows `#2c2e34`, borders `#33353b`, text
+  `#eceef1` (muted `#c2c4c9`, dim `#868a92`), accent, cursor and solid buttons `#c3c7ce`
+  (silver) with `#141518` text. Working `#e3c26f` (citrine), blocked `#d9776b` (jasper),
   done `#8fbf9a` (jade), idle `#6f7378` (slate). The 16 terminal colors are mineral tones:
-  red `#d9776b`, green `#8fbf9a`, yellow `#e3c26f`, blue `#8fa9c9`, magenta `#b39ddb`, cyan
+  red `#d9776b`, green `#8fbf9a`, yellow `#e3c26f`, blue `#8fa9c9`, magenta `#c3c7ce`, cyan
   `#86b8b4`.
 - **The rocks** (bottom right corner, 112 by 96px, no card or border behind them): a cairn of
-  three stones (a wide basalt slab, a speckled granite, a layered sandstone), and on top
-  Annanya's pet rock: a gray river pebble with dark eyes that shine, amethyst blush, a small
-  smile and a quartz vein. Beside the cairn, half a geode cut open, amethyst crystals inside.
+  three stones (a wide basalt slab, a speckled granite, a pale layered stone), and on top
+  Annanya's pet rock: a gray river pebble with dark eyes that shine, rosy blush, a small
+  smile and a quartz vein. Beside the cairn, half a geode cut open, smoky quartz crystals inside.
   Four small sparkles fade in and out around them. Outlines are light gray so the dark stones
   show on the dark ground.
 - **Working mark**: wherever Herdr shows a spinner for a working agent (the agents list, the
@@ -224,7 +224,7 @@ that in-memory copy, and whose logs are 41 made-up lines.
   `"terminal_opacity": 0` (the terminal paints no background of its own), and `colors`
   overriding the theme with alpha: `canvas` `#0000004d` (the desktop, dimmed), `background`
   and `chrome` `#00000000` (the cards the mods draw are see-through), `surface` `#ffffff10`,
-  `popover` `#1c1d22ea`, `raised` `#ffffff1c`, `hover` `#ffffff24`, `selected` `#b39ddb40`,
+  `popover` `#1c1d22ea`, `raised` `#ffffff1c`, `hover` `#ffffff24`, `selected` `#c3c7ce33`,
   `border` `#ffffff14`, `input` `#ffffff45`, `muted` `#dcdee3`, `dim` `#a4a8b0`. The
   `sidebar`, `tabs`, `panel` and `status` nodes each get `"background": "#1d1f24a6"`, a
   border `{ "width": 1, "color": "#ffffff3d" }`, a radius (20, 21, 20, 14) and a shadow (`lg`,
@@ -381,7 +381,7 @@ that in-memory copy, and whose logs are 41 made-up lines.
 - After 5 minutes without input (or at once with `ALWAYS = true`) the pet rock balances in the bottom
   right corner with no card behind it and wobbles; `herdr-app status` lists one
   overlay, `rock`, and none again a few seconds after the next key or click. A working agent shows its hopping face in the
-  agents list, its tab and its pane header. The focused pane's border is amethyst.
+  agents list, its tab and its pane header. The focused pane's border is silver.
 - The tab bar shows Files, Changes, Work; clicking Work opens and closes the panel. With a
   container running it also shows Logs; clicking a container in the sidebar opens the panel
   on that container's last lines, and new lines appear within 2 seconds.

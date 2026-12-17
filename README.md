@@ -1,7 +1,7 @@
 # Annanya rocks
 
 A layout for the [Herdr](https://herdr.dev) desktop app, dressed after the rock Annanya gave me:
-granite grays, an amethyst accent, and a pet rock.
+granite grays, a pale silver accent, and a pet rock.
 It is Herdr's default window plus:
 
 - **A Work panel** with your open GitHub pull requests, the ones waiting for your review and
@@ -14,9 +14,9 @@ It is Herdr's default window plus:
 - **A Docker section** in the sidebar: every container on the machine, with a button to stop
   or start each. Click a container to read its logs in a **Logs** tab of the side panel.
 - **The rocks**: when you have been away for 5 minutes a pet rock comes to balance on a cairn
-  in the bottom right corner, wobbling a little, next to an amethyst geode that sparkles. Its
+  in the bottom right corner, wobbling a little, next to a smoky quartz geode that sparkles. Its
   face hops wherever an agent is working, and the window wears stone colors (slate, granite
-  and amethyst; working citrine, blocked jasper, done jade).
+  and silver; working citrine, blocked jasper, done jade).
 
 ![Annanya's pet rock on its cairn](preview-rocks.png)
 

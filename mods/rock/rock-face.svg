@@ -21,8 +21,8 @@
   <ellipse cx="15.4" cy="12.6" rx="1.35" ry="1.6" fill="#16171a"/>
   <circle cx="9.1" cy="12" r="0.48" fill="#ffffff"/>
   <circle cx="15.9" cy="12" r="0.48" fill="#ffffff"/>
-  <!-- amethyst blush and a small smile -->
-  <ellipse cx="6.1" cy="15.4" rx="1.3" ry="0.75" fill="#b39ddb" opacity="0.75"/>
-  <ellipse cx="17.9" cy="15.4" rx="1.3" ry="0.75" fill="#b39ddb" opacity="0.75"/>
+  <!-- rosy blush and a small smile -->
+  <ellipse cx="6.1" cy="15.4" rx="1.3" ry="0.75" fill="#c9a7a3" opacity="0.6"/>
+  <ellipse cx="17.9" cy="15.4" rx="1.3" ry="0.75" fill="#c9a7a3" opacity="0.6"/>
   <path d="M10.6 15.4 C11.3 16.5 12.7 16.5 13.4 15.4" stroke="#16171a" stroke-width="0.75" fill="none" stroke-linecap="round"/>
 </svg>
